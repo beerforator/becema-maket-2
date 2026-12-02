@@ -27,7 +27,7 @@ const smooth = (n) => {
 function Logo({ href = "/" }) {
   return (
     <a className="logo" href={href} aria-label="Бецема — на главную">
-      <img className="brand-mark" src="/images/becema-logo.png" alt="" />
+      <img className="brand-mark" src="/images/becema-logo.svg" alt="" />
       <strong>БЕЦЕМА</strong>
       <small>
         МАШИНОСТРОИТЕЛЬНЫЙ
@@ -613,5 +613,8 @@ function App() {
   );
 }
 const Experience = React.lazy(() => import("./Experience"));
+const ExperienceArchive = React.lazy(() => import("./ExperienceArchive"));
+const CatalogApp = React.lazy(() => import("./CatalogApp"));
 const TrailerPreview = React.lazy(() => import("./TrailerPreview"));
-createRoot(document.getElementById("root")).render(location.pathname.startsWith("/experience") ? <React.Suspense fallback={null}><Experience Logo={Logo} /></React.Suspense> : location.pathname === "/preview/bcm-110-1" ? <React.Suspense fallback={null}><TrailerPreview /></React.Suspense> : location.pathname.replace(/\/$/, "") === "/polupritsepy-cisterny" ? <TankerCategory Logo={Logo} /> : <App />);
+const path=location.pathname.replace(/\/$/, "") || "/";
+createRoot(document.getElementById("root")).render(<React.Suspense fallback={<div style={{minHeight:'100vh',background:'#0c1118'}}/>}>{path==='/archive/first' ? <App/> : path==='/archive/experience' ? <ExperienceArchive Logo={Logo}/> : path==='/archive/polupritsepy-cisterny' ? <TankerCategory Logo={Logo}/> : path==='/preview/bcm-110-1' ? <TrailerPreview/> : <CatalogApp/>}</React.Suspense>);

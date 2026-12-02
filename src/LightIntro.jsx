@@ -7,19 +7,9 @@ const sequence = [
   { id: 'loader', image: '/experience/intro/loader-rim.png' },
 ];
 const shotDuration = 2600;
-const speedKey = 'becema-intro-speed';
 const defaultSpeed = 2;
 const clamp = value => Math.max(0, Math.min(1, value));
 const speedFormat = new Intl.NumberFormat('ru', { maximumFractionDigits: 2 });
-
-function savedSpeed() {
-  try {
-    const value = Number(sessionStorage.getItem(speedKey));
-    return value >= .5 && value <= 3 ? value : defaultSpeed;
-  } catch {
-    return defaultSpeed;
-  }
-}
 
 function loadImage(source) {
   return new Promise((resolve, reject) => {
@@ -34,13 +24,9 @@ export default function LightIntro({ onFinish, onSkip }) {
   const host = useRef(null);
   const finished = useRef(onFinish);
   finished.current = onFinish;
-  const [speed, setSpeed] = useState(savedSpeed);
+  const [speed, setSpeed] = useState(defaultSpeed);
   const speedRef = useRef(speed);
   speedRef.current = speed;
-
-  useEffect(() => {
-    try { sessionStorage.setItem(speedKey, String(speed)); } catch { /* Playback also works without storage. */ }
-  }, [speed]);
 
   useEffect(() => {
     const canvas = host.current;
@@ -84,22 +70,13 @@ export default function LightIntro({ onFinish, onSkip }) {
 
         context.globalCompositeOperation = 'source-over';
         context.globalAlpha = 1;
-        context.fillStyle = '#020304';
+        context.fillStyle = '#000000';
         context.fillRect(0, 0, width, height);
         const scale = Math.min(width * .84 / shot.rim.width, height * .50 / shot.rim.height);
         const w = shot.rim.width * scale, h = shot.rim.height * scale;
         const x = (width - w) / 2;
         const floor = height * (width < 760 ? .65 : .74);
         const y = floor - h;
-
-        // The floor is fixed across every shot, including the completely dark gaps.
-        const floorLight = context.createRadialGradient(width / 2, floor, 0, width / 2, floor, width * .43);
-        floorLight.addColorStop(0, '#10151a');
-        floorLight.addColorStop(1, '#020304');
-        context.fillStyle = floorLight;
-        context.globalAlpha = .38;
-        context.fillRect(0, floor, width, height - floor);
-        context.globalAlpha = 1;
 
         // Finite light support leaves the object fully hidden before and after the beam.
         // Its soft shoulders reveal the silhouette, with a brighter core between them.
@@ -110,20 +87,22 @@ export default function LightIntro({ onFinish, onSkip }) {
           }
           light.globalCompositeOperation = 'source-over';
           light.clearRect(0, 0, lit.width, lit.height);
+          light.filter = 'brightness(1.4)';
           light.drawImage(shot.rim, 0, 0, w, h);
-          // Double the soft falloff while retaining the original bright core width.
-          const radius = w * .76;
+          light.filter = 'none';
+          // A broad, soft falloff leads into a distinct band of grazing light.
+          const radius = w * .82;
           const progress = clamp((t - .08) / .80);
           const beam = -radius + progress * (w + radius * 2);
           const horizontal = light.createLinearGradient(beam - radius, 0, beam + radius, 0);
           horizontal.addColorStop(0, 'rgba(255,255,255,0)');
-          horizontal.addColorStop(.20, 'rgba(255,255,255,.045)');
-          horizontal.addColorStop(.37, 'rgba(255,255,255,.17)');
-          horizontal.addColorStop(.48, 'rgba(255,255,255,.62)');
+          horizontal.addColorStop(.20, 'rgba(255,255,255,.075)');
+          horizontal.addColorStop(.37, 'rgba(255,255,255,.28)');
+          horizontal.addColorStop(.47, 'rgba(255,255,255,.75)');
           horizontal.addColorStop(.50, 'rgba(255,255,255,1)');
-          horizontal.addColorStop(.52, 'rgba(255,255,255,.62)');
-          horizontal.addColorStop(.63, 'rgba(255,255,255,.17)');
-          horizontal.addColorStop(.80, 'rgba(255,255,255,.045)');
+          horizontal.addColorStop(.53, 'rgba(255,255,255,.75)');
+          horizontal.addColorStop(.63, 'rgba(255,255,255,.28)');
+          horizontal.addColorStop(.80, 'rgba(255,255,255,.075)');
           horizontal.addColorStop(1, 'rgba(255,255,255,0)');
           light.globalCompositeOperation = 'destination-in';
           light.fillStyle = horizontal;
@@ -132,22 +111,22 @@ export default function LightIntro({ onFinish, onSkip }) {
           // Top lighting fades down the product instead of forming a uniform side strip.
           const overhead = light.createLinearGradient(0, 0, 0, h);
           overhead.addColorStop(0, 'rgba(255,255,255,1)');
-          overhead.addColorStop(.25, 'rgba(255,255,255,.82)');
-          overhead.addColorStop(.55, 'rgba(255,255,255,.35)');
-          overhead.addColorStop(.85, 'rgba(255,255,255,.055)');
+          overhead.addColorStop(.25, 'rgba(255,255,255,.90)');
+          overhead.addColorStop(.55, 'rgba(255,255,255,.50)');
+          overhead.addColorStop(.85, 'rgba(255,255,255,.12)');
           overhead.addColorStop(1, 'rgba(255,255,255,0)');
           light.fillStyle = overhead;
           light.fillRect(0, 0, lit.width, lit.height);
 
           context.globalCompositeOperation = 'screen';
+          // Bloom comes from the illuminated pixels, so it follows the metal reflections.
+          context.filter = 'blur(4px)';
+          context.globalAlpha = .35;
+          context.drawImage(lit, x, y);
+          context.filter = 'none';
+          context.globalAlpha = 1;
           context.drawImage(lit, x, y);
           context.globalCompositeOperation = 'source-over';
-          context.globalAlpha = .06;
-          context.save();
-          context.translate(0, floor + 3);
-          context.scale(1, -.18);
-          context.drawImage(lit, x, -h);
-          context.restore();
           context.globalAlpha = 1;
         }
         frame = requestAnimationFrame(render);

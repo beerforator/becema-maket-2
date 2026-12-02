@@ -1,0 +1,181 @@
+/* Photo surfaces retain accessible names and lazy loading without native image hover panels. */
+.site-photo{display:block;width:100%;aspect-ratio:3/2;background-position:center;background-repeat:no-repeat;background-size:cover;background-origin:content-box;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.site-brand img{background:none;pointer-events:none;-webkit-user-drag:none}
+.site-nav summary::after{display:none}
+.site-nav summary{padding-block:30px}
+.site-dropdown{top:100%;padding-top:12px}
+.site-page-head{padding-block:26px 35px}
+.site-crumbs{margin-bottom:28px}
+.site-hero-heading h1{margin-bottom:35px}
+.site-hero-context{margin-top:25px}
+.site-hero-caption h2{margin-bottom:10px}
+.site-preview-contour{position:absolute;inset:0;background:center/contain no-repeat;opacity:.85;mask-image:linear-gradient(180deg,transparent,#000 8%,#000 90%,transparent)}
+.site-partner-logos .site-photo{background-size:contain}
+.site-footer .site-brand{align-self:flex-start}
+.site-image-dialog{width:min(94vw,1400px)}
+.site-image-dialog>.site-photo{width:100%;height:min(72svh,850px);max-height:none;aspect-ratio:auto;background-size:contain;background-origin:border-box}
+
+/* Let the complete product float above its category card. */
+.site-direction-grid{gap:32px}
+.site-direction-card{position:relative;overflow:visible;isolation:isolate}
+.site-direction-art{aspect-ratio:1.85;overflow:visible;border-radius:8px 8px 0 0;background:#0a0f16}
+.site-direction-art .site-photo{width:100%;height:100%;aspect-ratio:auto;background-size:contain;background-origin:border-box;border-radius:8px;transform-origin:50% 80%;transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .55s;mask-image:linear-gradient(180deg,transparent,#000 3%,#000 96%,transparent)}
+.site-direction-card>div:last-child{position:relative;z-index:1;border-radius:0 0 8px 8px;padding-top:22px}
+.site-direction-card h3{margin-bottom:22px}
+@media(hover:hover){
+ .site-direction-card:hover{z-index:3}
+ .site-direction-card:hover .site-photo{transform:translateY(-28px) scale(1.1);filter:drop-shadow(0 20px 17px #0005)}
+}
+.site-direction-card:focus-visible .site-photo{transform:translateY(-20px) scale(1.07)}
+
+/* Factory photographs fill the model cards, without a padded grey mat. */
+.site-model-image{display:block;padding:0;aspect-ratio:1.65;background:#0c121c;overflow:hidden}
+.site-model-image .site-photo,.site-model-card.is-featured .site-model-image .site-photo{display:block;width:100%;height:100%;max-height:none;aspect-ratio:auto;background-size:cover;background-origin:border-box}
+.site-model-copy h3{margin-top:0}
+
+/* The light moves inside an SVG mask. The source photograph never translates. */
+.pe{position:relative;isolation:isolate;width:100%;--pe-height:clamp(580px,49vw,740px)}
+.pe-viewport{height:var(--pe-height);position:relative;overflow:hidden;touch-action:pan-y;isolation:isolate}
+.pe-centre{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+.pe-camera{position:relative;width:100%;height:100%;transition:transform 1.05s cubic-bezier(.18,.7,.2,1);transform-origin:center;will-change:transform}
+.pe-photo{position:absolute;inset:0;background-size:100% 100%;background-position:center;background-repeat:no-repeat}
+.pe-opaque .pe-photo{mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.pe-reveal{position:absolute;inset:0;animation:pe-appearance 1.7s both}
+.pe-initial-lines,.pe-node-outline,.pe-reveal-light{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;background-position:center;background-size:100% 100%;background-repeat:no-repeat}
+.pe-initial-lines{animation:pe-drawing 1.7s both;mix-blend-mode:screen}
+.pe-reveal-light{filter:grayscale(1) brightness(1.9);mix-blend-mode:screen;animation:pe-light-opacity 1.7s both}
+.pe-light-beam{animation:pe-beam-sweep 1.7s cubic-bezier(.25,.65,.25,1) both}
+.pe-node-outline{mix-blend-mode:screen;filter:brightness(1.35);opacity:.7;animation:pe-outline-in .5s both}
+.pe-hotspot{position:absolute;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);border:0;background:none;color:#e5edfa;padding:0;min-width:44px;min-height:44px;z-index:5;line-height:1.3;pointer-events:auto}
+.pe-plus{display:grid;place-items:center;width:37px;height:37px;font-size:24px;font-weight:400;border:1px solid #a9c8ed9c;box-shadow:0 0 0 6px #799cc820,0 3px 20px #0006;border-radius:50%;background:#153256bc;backdrop-filter:blur(12px);transition:background .2s;flex-shrink:0}
+.pe-hotspot:hover .pe-plus,.pe-hotspot:focus-visible .pe-plus{background:#286bf2;box-shadow:0 0 0 7px #4387ff25}
+.pe-label{position:absolute;left:calc(100% + 10px);font-size:12px;line-height:1.5;white-space:nowrap;background:#12223ad9;padding:7px 10px;border:1px solid #9fbbdf40;border-radius:4px;backdrop-filter:blur(12px)}
+.pe-focused .pe-viewport{background:radial-gradient(ellipse at 38% 50%,#293344,#101925 70%)}
+.pe-focused .pe-viewport::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,transparent 54%,#101925e8 74%,#101925 100%)}
+.pe-return-surface{position:absolute;inset:0;z-index:4;width:100%;height:100%;padding:0;border:0;border-radius:0;background:transparent!important;cursor:zoom-out;box-shadow:none}
+.pe-return-surface:focus-visible{outline-offset:-6px}
+.pe-inspector{position:absolute;right:3%;top:50%;transform:translateY(-50%);z-index:6;width:25%;max-width:340px;padding:0;border:0;background:none;border-radius:0;box-shadow:none;overflow:visible;max-height:none;line-height:1.5;animation:pe-inspector-in .45s both}
+.pe-inspector h3{font-size:clamp(23px,2vw,30px);line-height:1.18;margin:0 0 23px;letter-spacing:-.035em}
+.pe-inspector>strong{display:block;font-size:clamp(32px,3vw,45px);font-weight:500;letter-spacing:-.045em;line-height:1.2;margin-bottom:8px}
+.pe-fact-label{display:block;font-size:13px;color:#a7bddb;line-height:1.5;margin-bottom:22px}
+.pe-inspector p{font-size:14px;line-height:1.7;margin-bottom:24px}
+.pe-inspector>a{font-size:13px;border-bottom:1px solid #6c8fbf70;padding-bottom:5px}
+.pe-compact{height:100%;--pe-height:100%}
+.pe-compact .pe-viewport{height:100%;min-height:0}
+.pe-compact .pe-inspector{right:2%;width:28%;max-width:280px}
+.pe-compact .pe-inspector h3{font-size:23px;margin-bottom:17px}
+.pe-compact .pe-inspector>strong{font-size:32px}
+.pe-compact .pe-fact-label{font-size:12px;margin-bottom:15px}
+.pe-compact .pe-inspector p{font-size:12px;line-height:1.65;margin-bottom:17px}
+.pe-compact .pe-inspector>a{font-size:12px}
+.site-product-hero:has(.pe){grid-template-columns:1fr;padding:0;gap:0}
+.site-product-hero:has(.pe)>aside{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:25px;padding:27px 32px;border-top:1px solid #ffffff16}
+.site-product-hero:has(.pe)>aside>h2{font-size:30px;margin:0}
+.site-product-hero:has(.pe) .site-key-fact{border:0;padding:0;margin:0;width:auto;max-width:240px}
+.site-product-hero:has(.pe)>aside>.site-button{margin:0}
+.site-product-hero:has(.pe)>aside>.site-text-link{margin:0}
+@keyframes pe-appearance{0%,18%{opacity:.06}75%,100%{opacity:1}}
+@keyframes pe-drawing{0%{clip-path:inset(0 100% 0 0);opacity:0}20%{opacity:.75}55%{clip-path:inset(0);opacity:.7}100%{clip-path:inset(0);opacity:0}}
+@keyframes pe-light-opacity{0%,20%{opacity:0}35%,70%{opacity:.85}100%{opacity:0}}
+@keyframes pe-beam-sweep{0%,18%{transform:translateX(0)}100%{transform:translateX(190px)}}
+@keyframes pe-outline-in{from{opacity:0}to{opacity:.7}}
+@keyframes pe-inspector-in{from{opacity:0}to{opacity:1}}
+@media(max-width:1100px) and (min-width:761px){
+ .pe-inspector{width:27%;right:2%}.pe-inspector h3{font-size:24px}.pe-inspector p{font-size:13px}
+ .pe-compact .pe-inspector{width:30%;right:2%}.pe-compact .pe-inspector h3{font-size:21px}.pe-compact .pe-inspector p{font-size:11px}.pe-compact .pe-inspector>strong{font-size:29px}
+}
+@media(max-width:760px){
+ .site-nav summary{padding-block:16px}
+ .site-hero-heading h1{margin-bottom:20px}
+ .site-direction-grid{gap:26px}
+ .site-direction-art{aspect-ratio:1.7}
+ .site-model-image{aspect-ratio:1.65}
+ .pe{--pe-height:clamp(360px,90vw,500px)}
+ .pe-viewport{height:var(--pe-height)}
+ .pe-plus{width:33px;height:33px;font-size:22px;box-shadow:0 0 0 5px #799cc820}
+ .pe-label{display:none}
+ .pe-focused .pe-viewport::after{display:none}
+ .pe-inspector,.pe-compact .pe-inspector{position:relative;right:auto;top:auto;transform:none;width:auto;max-width:none;max-height:none;overflow:visible;padding:26px 24px 30px;margin:0;border:0;background:#101925}
+ .pe-inspector h3,.pe-compact .pe-inspector h3{font-size:25px;margin-bottom:18px}
+ .pe-inspector>strong,.pe-compact .pe-inspector>strong{font-size:36px}
+ .pe-inspector p,.pe-compact .pe-inspector p{font-size:14px;line-height:1.7;margin-bottom:18px}
+ .pe-fact-label,.pe-compact .pe-fact-label{font-size:13px;margin-bottom:16px}
+ .pe-inspector>a,.pe-compact .pe-inspector>a{font-size:12px}
+ .pe-compact{height:100%}
+ .pe-compact .pe-viewport{height:100%;min-height:0}
+ .site-home-hero:has(.pe-focused){height:max(940px,calc(100svh + 180px));min-height:940px;max-height:none}
+ .site-hero-machine:has(.pe-focused){top:270px;bottom:150px;z-index:8}
+ .site-hero-machine:has(.pe-focused) .pe{height:auto}
+ .site-hero-machine:has(.pe-focused) .pe-viewport{height:240px}
+ .site-hero-machine:has(.pe-focused) .pe-inspector{padding:23px 24px 25px;max-height:none;overflow:visible;background:linear-gradient(180deg,#101925,#101925b0)}
+ .site-home-hero:has(.pe-focused) .site-hero-caption{bottom:30px}
+ .site-product-hero:has(.pe)>aside{padding:24px;flex-wrap:wrap;gap:22px}
+ .site-product-hero:has(.pe)>aside>h2{width:100%}
+ .site-product-hero:has(.pe)>aside>.site-button{min-width:0;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ .pe-camera,.pe-reveal,.pe-inspector,.pe-initial-lines,.pe-node-outline,.pe-light-beam{animation:none!important;transition:none!important}
+ .pe-reveal-light,.pe-initial-lines{display:none}
+ .site-direction-card:hover .site-photo,.site-direction-card:focus-visible .site-photo{transform:none}
+}
+
+/* A single cached master stays in place: drawing, diagonal colour wipe, then light. */
+.pe-reveal{animation:none}
+.pe:not(.pe-ready) .pe-reveal{visibility:hidden}
+.pe-photo{animation:pe-metal-wipe 2.35s cubic-bezier(.35,.05,.2,1) both}
+.pe-initial-lines{animation:pe-blueprint-to-metal 2.35s both}
+.pe-laser{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none;filter:drop-shadow(0 0 3px #74bbff);animation:pe-laser-opacity 2.35s both}
+.pe-laser path{fill:none;stroke:#c6eaff;stroke-width:.18;animation:pe-laser-cross 2.35s cubic-bezier(.35,.05,.2,1) both}
+.pe-reveal-light,.pe-light-beam{animation-delay:1.55s}
+.pe-preview-only .pe-photo,.pe-preview-only .pe-reveal-light,.pe-preview-only .pe-laser{visibility:hidden}
+.pe-preview-only .pe-initial-lines{animation:none;opacity:.95;clip-path:none}
+.pe-parallax{width:100%;height:100%;transform:translate(var(--parallax-x,0px),var(--parallax-y,0px));transition:transform .25s ease-out}
+@keyframes pe-metal-wipe{0%,12%{clip-path:polygon(0 0,-25% 0,-5% 100%,0 100%)}70%,100%{clip-path:polygon(0 0,105% 0,125% 100%,0 100%)}}
+@keyframes pe-blueprint-to-metal{0%,35%{opacity:.95;clip-path:none}78%,100%{opacity:0;clip-path:none}}
+@keyframes pe-laser-cross{0%,12%{transform:translateX(0)}70%,100%{transform:translateX(130px)}}
+@keyframes pe-laser-opacity{0%,11%{opacity:0}14%,65%{opacity:1}72%,100%{opacity:0}}
+.pe-cursor{display:none;position:absolute;left:var(--cursor-x,50%);top:var(--cursor-y,50%);transform:translate(-50%,-50%);width:52px;height:52px;z-index:8;border:1px solid #c1dfff88;border-radius:50%;background:#7299bd18;backdrop-filter:blur(2px);pointer-events:none;box-shadow:0 0 25px #529eff22}
+.pe-cursor i,.pe-cursor b{position:absolute;background:#e2f1ffb0;left:50%;top:50%;transform:translate(-50%,-50%)}
+.pe-cursor i{width:20px;height:1px}.pe-cursor b{width:1px;height:20px}
+@media(hover:hover) and (pointer:fine){.pe-focused .pe-viewport[data-tracking=true] .pe-cursor{display:block}.pe-focused .pe-return-surface{cursor:none}}
+.site-replay-intro{position:absolute;right:4%;bottom:18px;border:0;background:none;color:#91a5be;font-size:12px;padding:9px 12px;border-radius:18px;z-index:9}
+.site-replay-intro:hover,.site-replay-intro:focus-visible{color:#fff;background:#ffffff0b}
+.site-dropdown a{border-radius:12px;transition:background .2s,color .2s}
+.site-dropdown a:hover,.site-dropdown a:focus-visible{background:#ffffff0a;color:#aacdff}
+/* Current category assets include studio floors, so keep them inside the frame. */
+.site-direction-art{overflow:hidden}
+.site-direction-art .site-photo{mask-image:none;transform:none!important;filter:none!important;transition:background-size .4s}
+.site-direction-card:hover{z-index:auto}
+.site-direction-card:has(.site-direction-art .site-photo):hover{border-color:#6688b15c}
+.site-image-dialog>.site-photo{width:min(86vw,var(--photo-width,1200px));height:min(72svh,var(--photo-height,850px));margin-inline:auto}
+@media(max-width:760px){.site-replay-intro{right:4%;bottom:14px;font-size:10px}.pe-cursor{display:none!important}}
+@media(prefers-reduced-motion:reduce){.pe-photo,.pe-initial-lines,.pe-laser,.pe-laser path{animation:none!important;clip-path:none}.pe-laser{display:none}.pe-parallax{transform:none!important}}
+
+/* Original hero motion: top edge leads the diagonal reveal from left to right. */
+@property --pe-light{syntax:'<percentage>';initial-value:-20%;inherits:false}
+.pe-photo{animation:pe-original-metal 1.9s cubic-bezier(.2,.65,.2,1) both;filter:drop-shadow(1px 8px 8px #0006)}
+.pe-initial-lines{animation:pe-original-detail 1.9s ease both;z-index:2}
+.pe-outline{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#aac4dc;stroke-width:1.25;stroke-linejoin:round;stroke-dasharray:1;pointer-events:none;animation:pe-original-trace 1.9s ease both}
+.pe-reveal-light{background-size:100% 100%;background-position:center;background-repeat:no-repeat;mask-image:linear-gradient(105deg,transparent calc(var(--pe-light) - 7%),#000 calc(var(--pe-light) - 1%),#000 calc(var(--pe-light) + 1%),transparent calc(var(--pe-light) + 7%));mask-size:100% 100%;mask-repeat:no-repeat;filter:grayscale(1) brightness(1.7);opacity:0;mix-blend-mode:screen;animation:pe-original-sweep 1.9s ease both;z-index:3}
+.pe-preview-only .pe-outline{animation:none;opacity:.8;stroke-dashoffset:0}
+.pe-preview-only .pe-initial-lines{animation:none;opacity:.65;clip-path:none}
+.pe-paused .pe-reveal *{animation-play-state:paused!important}
+@keyframes pe-original-metal{0%,29%{clip-path:polygon(0 0,0 0,0 100%,0 100%)}88%,100%{clip-path:polygon(0 0,120% 0,100% 100%,0 100%)}}
+@keyframes pe-original-trace{0%{stroke-dashoffset:1;opacity:0}15%{opacity:.9}52%{stroke-dashoffset:0;opacity:.9}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes pe-original-detail{0%{clip-path:inset(0 100% 0 0);opacity:0}25%{opacity:.65}58%{clip-path:inset(0);opacity:.65}100%{clip-path:inset(0);opacity:0}}
+@keyframes pe-original-sweep{0%,22%{--pe-light:-20%;opacity:0}35%{opacity:.9}85%,100%{--pe-light:120%;opacity:0}}
+.site-intro-transition .light-intro{transition:opacity .65s ease}
+.site-intro-transition.is-leaving .light-intro{opacity:0;pointer-events:none}
+.site-home-hero.is-entering .site-hero-heading,.site-home-hero.is-entering .site-hero-caption{animation:site-home-entry .7s ease both}
+@keyframes site-home-entry{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.site-scroll-reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease var(--reveal-delay,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--reveal-delay,0ms)}
+.site-scroll-reveal.is-revealed{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.pe-outline,.pe-reveal-light{display:none}.pe-photo,.pe-initial-lines{animation:none!important;clip-path:none}.site-scroll-reveal{opacity:1;transform:none;transition:none}.site-intro-transition .light-intro{transition:none}.site-home-hero.is-entering .site-hero-heading,.site-home-hero.is-entering .site-hero-caption{animation:none}}
+.pe-photo{mask-size:100% 100%;mask-position:center;mask-repeat:no-repeat}
+/* Keep the preview blueprint mounted; only the metal/light plates restart. */
+.pe-blueprint{position:absolute;inset:0;pointer-events:none;z-index:2}
+.pe-blueprint .pe-initial-lines{animation:none!important;clip-path:none;opacity:.65}
+.pe-blueprint .pe-outline{animation:none!important;stroke-dashoffset:0;opacity:.8}
+.pe-photo{animation-name:pe-continuous-metal;animation-duration:1.4s}
+@keyframes pe-continuous-metal{from{clip-path:polygon(0 0,0 0,0 100%,0 100%)}to{clip-path:polygon(0 0,120% 0,100% 100%,0 100%)}}
+@media(prefers-reduced-motion:reduce){.pe-photo{animation:none!important;clip-path:none}}
