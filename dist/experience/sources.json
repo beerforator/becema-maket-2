@@ -1,0 +1,52 @@
+{
+  "tanker": {
+    "model": "БЦМ-110.1, Al, 32 м³",
+    "source": "https://www.becema.ru/avtospetstekhnika/benzovozy/polupritsepy-cisterny/Product_25?lang=en-GB",
+    "factoryPhoto": "https://www.becema.ru/pimages/_1_30.jpg",
+    "fact": "Полезная вместимость 32 м³",
+    "master": "tanker.png",
+    "generatedImage": "exec-646b8f83-a4d0-4ada-9389-65a98bcc7ef2.png",
+    "brief": "Transparent studio product reconstruction based on front and rear factory photos. Orange and ivory semi-trailer without tractor, almost side view, three rear axles, long softbox reflection."
+  },
+  "conveyor": {
+    "model": "СМЦ-611Б",
+    "source": "https://www.becema.ru/konveiery/konveiery-plastinchatye/konvejer-plastinchatyj-unifitsirovannyj-statsionarnyj-smts-611b",
+    "factoryPhoto": "https://www.becema.ru/pimages/SMC-611V_ris_2.jpg",
+    "fact": "Ширина настила 400; 500; 650; 800; 1000; 1200 мм. На метке показан диапазон, доступные размеры перечислены в заводской карточке.",
+    "master": "conveyor.png",
+    "generatedImage": "exec-3c956444-9610-4ebf-b59a-2ae0d8551c5a.png",
+    "brief": "Transparent studio reconstruction of apron conveyor from factory installation photo. Visible metal apron, chain rollers, truss frame and blue supports. Overall configuration artistically reconstructed."
+  },
+  "rendering": "Both master images are generated presentation illustrations. Exterior contours are derived in-browser from the same master pixels. Dark and illuminated states use CSS filters and a moving mask.",
+  "intro": {
+    "rendering": "Centered orthographic photographic rim-light plates, generated from the side masters with the sports-car reference. A moving mask reveals existing edge reflections left to right. Fixed camera and floor, objects swap in darkness.",
+    "truck": {
+      "source": "https://www.becema.ru/samosvaly/SHACMAN",
+      "factoryPhoto": "https://www.becema.ru/getmetafile/7a9afb56-183f-4c21-9132-0ae9c91b8016/IMG_1373.aspx",
+      "master": "intro/truck.png",
+      "generatedImage": "exec-266ac2f3-384a-42a3-aaa5-47ded8644230.png",
+      "lightPlate": "intro/truck-rim.png",
+      "generatedLightPlate": "exec-4ba4bbd9-dc32-45eb-9106-9c7370c40cd2.png"
+    },
+    "loader": {
+      "source": "https://www.becema.ru/dorozhno-stroitelnaya-tekhnika/otsypka-obochin",
+      "factoryPhoto": "https://www.becema.ru/getmetafile/6a3b2f7e-1815-42be-b87e-9437af475a0f/bcm-73-nf-sm.aspx",
+      "master": "intro/loader.png",
+      "generatedImage": "exec-efc9f80c-818c-4f58-84fc-0e8763644268.png",
+      "model": "Фронтальный погрузчик с оборудованием БЦМ-73",
+      "lightPlate": "intro/loader-rim.png",
+      "generatedLightPlate": "exec-e4ffd218-9b63-4ed2-8103-60fbc9db070c.png"
+    },
+    "conveyor": {
+      "master": "intro/conveyor.png",
+      "generatedImage": "exec-c6ca3fdc-3906-4c56-82f6-6e1cb78349bb.png",
+      "lightPlate": "intro/conveyor-rim.png",
+      "generatedLightPlate": "exec-ae1ae340-6d0f-44f5-ba79-801cda7d093b.png"
+    },
+    "tanker": {
+      "master": "/images/tanker-side.png",
+      "lightPlate": "intro/tanker-rim.png",
+      "generatedLightPlate": "exec-b43c4573-a8c3-482e-a381-ebf760cf7a09.png"
+    }
+  }
+}
