@@ -6,7 +6,13 @@ const mediaCache=new Map(), pending=new Map();
 export function warmProduct(product){
  if(mediaCache.has(product.image))return Promise.resolve(mediaCache.get(product.image));
  if(pending.has(product.image))return pending.get(product.image);
- const promise=new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{const media={source:product.image,ratio:image.naturalWidth/image.naturalHeight,drawing:prepareDrawing(image)};mediaCache.set(product.image,media);resolve(media);};image.onerror=reject;image.src=product.image;});
+ const loadImage=source=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src=source;});
+ const promise=Promise.all([loadImage(product.image),product.drawing?fetch(product.drawing).then(response=>{if(!response.ok)throw new Error('Drawing unavailable');return response.json();}):null]).then(async([image,cachedDrawing])=>{
+   const drawing=cachedDrawing||prepareDrawing(image);
+   if(cachedDrawing)await loadImage(drawing.edge);
+   const media={source:product.image,ratio:image.naturalWidth/image.naturalHeight,drawing};
+   mediaCache.set(product.image,media);return media;
+ }).catch(error=>{pending.delete(product.image);throw error;});
  pending.set(product.image,promise);return promise;
 }
 export default function ProductExplorer({product,reveal=0,compact=false,previewOnly=false,paused=false,onFocusChange}) {

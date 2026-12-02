@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './lightIntro.css';
+import {deliveryImage} from './imageAssets';
 
 const sequence = [
   { id: 'truck', image: '/experience/intro/truck-rim.png' },
@@ -16,7 +17,7 @@ function loadImage(source) {
     const image = new Image();
     image.onload = () => resolve(image);
     image.onerror = reject;
-    image.src = source;
+    image.src = deliveryImage(source);
   });
 }
 

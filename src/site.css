@@ -157,11 +157,11 @@
 .site-product-hero>aside{padding:30px 20px 25px 5px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
 .site-product-hero>aside>h2{font-size:36px}
 .site-product-hero>aside>.site-button{margin-top:25px;margin-bottom:18px;min-width:190px}
-.site-product-hero>.site-gallery{padding:0;background:#d4d8e0;border-radius:4px;display:flex;align-items:center}
+.site-product-hero>.site-gallery{padding:0;background:transparent;border-radius:0;display:flex;align-items:center}
 .site-product-hero>.site-gallery>h2{display:none}
 .site-product-hero>.site-gallery>div{display:block;width:100%}
-.site-product-hero>.site-gallery button{padding:20px;background:none;width:100%}
-.site-product-hero>.site-gallery :is(img,.site-photo){object-fit:contain;max-height:430px;background-size:contain}
+.site-product-hero>.site-gallery button{padding:0;background:none;border-radius:0;width:100%}
+.site-product-hero>.site-gallery :is(img,.site-photo){object-fit:cover;max-height:430px;background-size:cover;background-origin:border-box}
 .site-key-fact{padding-bottom:15px;margin-bottom:12px;border-bottom:1px solid var(--rule);width:100%}
 .site-key-fact strong{font-size:27px;font-weight:500;line-height:1.3;display:block;word-break:break-word}
 .site-key-fact span{font-size:12px;line-height:1.6;color:#8a9fb9;display:block;margin-top:6px}

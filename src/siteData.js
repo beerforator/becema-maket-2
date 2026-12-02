@@ -1,4 +1,5 @@
 import snapshot from './siteContent.json';
+import {deliveryImage,drawingAsset} from './imageAssets';
 
 export const base = '/experience';
 export const href = (part = '') => base + (part ? '/' + part.replace(/^\//, '') : '');
@@ -83,6 +84,25 @@ export const heroProducts = {
  conveyor:{id:'conveyor',name:'СМЦ-611Б',description:'Стационарный пластинчатый конвейер',image:'/experience/equipment-v3/conveyor-smc-611b-becema.png',page:conveyor,category:source('/konveiery/konveiery-plastinchatye'),fact:'Ширина настила',value:'400–1200 мм',ratio:2.1,nodes:[{id:'apron',x:35,y:46,title:'Пластинчатый настил',fact:'Исполнения по ширине настила',value:'400–1200 мм',text:'Соединённые металлические пластины образуют несущую поверхность. Завод выпускает шесть вариантов ширины настила.',scale:2.1,rx:24,ry:23}]},
  proppant:{id:'proppant',name:'БЦМ-125.1',description:'Машина подачи сыпучих материалов — проппантовоз',image:'/experience/equipment-v3/proppant-bcm-125-1-becema.png',page:proppant,category:source('/hydraulicfracturing-oborudovanie'),fact:'Полезный объём сосуда',value:'33 м³',ratio:2.18,nodes:[{id:'body',x:61,y:38,title:'Трёхотсечный кузов',fact:'Полезный объём сосуда',value:'33 м³',text:'Три отсека служат для перевозки и подачи проппанта в приёмную ванну блендера комплекса ГРП.',scale:1.75,rx:32,ry:29}]},
 };
+for (const product of Object.values(heroProducts)) {
+  product.drawing = drawingAsset(product.image);
+  product.image = deliveryImage(product.image);
+}
+
+// Select values from the imported factory specification, with its original units.
+export function keyFactsFor(page) {
+  const hero=heroFor(page);
+  const patterns={tanker:[[/Полезный объем/,'Полезная вместимость',' м³'],[/на дорогу через тележку/,'Макс. нагрузка на тележку',' кг'],[/^Материал$/,'Материал цистерны'],[/^Подвеска$/,'Подвеска']],
+    loader:[[/^Производительность/,'Производительность',' т/ч'],[/^Объем бункера/,'Объём бункера',' м³'],[/Ширина укладки/,'Макс. ширина укладки',' мм'],[/^Выход материала/,'Выход материала']],
+    conveyor:[[/^Производительность/,'Производительность',' т/ч'],[/^Ширина настила/,'Ширина настила',' мм'],[/^Температура/,'Макс. температура материала',' °C'],[/^Мощность привода/,'Мощность привода',' кВт']],
+    proppant:[[/Полезный объем/,'Полезный объём',' м³'],[/отсек/i,'Число отсеков'],[/Полная масса/,'Полная масса',' кг'],[/Масса снаряженного/,'Снаряжённая масса',' кг']]};
+  const selected=(patterns[hero?.id]||[]).map(([pattern,label,unit=''])=>{
+    const spec=page.specs?.find(([key])=>pattern.test(key));
+    return spec?[label,spec[1]+unit]:null;
+  }).filter(Boolean);
+  return selected.length?selected:page.specs?.slice(0,4)||[];
+}
+
 export function heroFor(page) {
   return Object.values(heroProducts).find(p=>p.page?.title===page?.title);
 }

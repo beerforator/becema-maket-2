@@ -13,6 +13,16 @@ globalThis.sessionStorage={getItem:()=> '1'};
 globalThis.localStorage={getItem:()=> 'accepted'};
 try {
  const data=await server.ssrLoadModule('/src/siteData.js');
+ const imageManifest=JSON.parse(fs.readFileSync('src/imageManifest.json','utf8'));
+ let optimizedAssets=0;
+ for(const info of Object.values(imageManifest)){
+  for(const variant of info.variants){assert(fs.existsSync(path.join('public',variant.src)),`Missing optimized photo ${variant.src}`);optimizedAssets++;}
+  if(info.drawing){
+   const drawing=JSON.parse(fs.readFileSync(path.join('public',info.drawing),'utf8'));
+   assert(fs.existsSync(path.join('public',drawing.edge)),`Missing drawing ${drawing.edge}`);
+   assert(drawing.width>0&&drawing.height>0&&drawing.outline.startsWith('M'));
+  }
+ }
  const {default:App}=await server.ssrLoadModule('/src/CatalogApp.jsx');
  const routes=new Set([data.base,data.href('catalog'),...data.directions.map(d=>data.href('catalog/'+d.id)),...data.companyPages.map(p=>data.href(p[0])),...data.otherPages.map(p=>data.href(p[0])),data.href('sitemap'),...data.models.map(data.urlFor),...data.news.map(data.urlFor)]);
  for(const d of data.directions)for(const p of data.categoriesFor(d))routes.add(data.urlFor(p));
@@ -36,7 +46,7 @@ try {
  assert(tank.specs.some(([k,v])=>k.includes('объем')&&v==='32'));
  globalThis.location={pathname:'/experience/does-not-exist',search:'',hash:''};
  assert(renderToString(React.createElement(App)).includes('Здесь пока нет дороги'));
- const report={routes:routes.size,models:data.models.length,checkedInternalLinks:links,checkedLocalAssets:assets,unknownRoute:'404',factoryRedirects:0,missingFactorySpecifications:data.models.filter(p=>p.needsSpecification).map(p=>p.title)};
+ const report={routes:routes.size,models:data.models.length,checkedInternalLinks:links,checkedLocalAssets:assets,checkedOptimizedImages:optimizedAssets,unknownRoute:'404',factoryRedirects:0,missingFactorySpecifications:data.models.filter(p=>p.needsSpecification).map(p=>p.title)};
  fs.writeFileSync('previews/site-routes.json',JSON.stringify([...routes],null,2));
  fs.writeFileSync('previews/site-checks.json',JSON.stringify(report,null,2));
  console.log(JSON.stringify(report,null,2));

@@ -1,0 +1,36 @@
+{
+  "images": 457,
+  "originalBytes": 121534337,
+  "deliveryBytes": 37021746,
+  "savedPercent": 69.5,
+  "heroAndIntro": {
+    "/experience/tanker.png": {
+      "before": 1745342,
+      "after": 235626
+    },
+    "/experience/equipment-v3/loader-bcm-73-becema.png": {
+      "before": 1258346,
+      "after": 198726
+    },
+    "/experience/equipment-v3/conveyor-smc-611b-becema.png": {
+      "before": 1432052,
+      "after": 226960
+    },
+    "/experience/equipment-v3/proppant-bcm-125-1-becema.png": {
+      "before": 1701203,
+      "after": 262078
+    },
+    "/experience/intro/truck-rim.png": {
+      "before": 1510545,
+      "after": 151156
+    },
+    "/experience/intro/tanker-rim.png": {
+      "before": 1454720,
+      "after": 155356
+    },
+    "/experience/intro/loader-rim.png": {
+      "before": 1271058,
+      "after": 161074
+    }
+  }
+}
