@@ -1,0 +1,41 @@
+{
+  "generated": [
+    {
+      "file": "public/images/angle.png",
+      "tool": "built-in image_gen",
+      "reference": "Approved homepage from chat Presales - Бецема (референсы)",
+      "prompt": "Generate a single isolated photographic vehicle asset for this approved website concept. Extract/recreate ONLY the complete graphite tractor truck with brushed silver aluminium petroleum tanker trailer, blue БЕЦЕМА branding on tank, fixed front-left three-quarter angle matching reference hero. Whole vehicle fully visible, nose facing LEFT. Excellent photorealistic product photography, crisp clean mechanical details, coherent wheels. Transparent background, no floor, no scene, no UI, no text except vehicle branding, no drawing, no frame. Wide landscape composition with vehicle occupying most width, little transparent margin. Lighting cool silver studio lighting matching graphite website. This is a standalone compositing asset, not a screenshot."
+    },
+    {
+      "file": "public/images/profile.png",
+      "tool": "built-in image_gen",
+      "reference": "Approved side-profile storyboard from chat Presales - Бецема (референсы)",
+      "prompt": "Generate a single isolated photographic vehicle asset matching approved storyboard. ONE complete long tanker truck in exact PURE SIDE PROFILE elevation, nose facing LEFT. Graphite tractor cab, brushed silver aluminium petroleum tanker trailer with three rear axles, blue БЕЦЕМА wordmark on tank, consistent realistic detailed wheels, physically correct vehicle. Photoreal product photography with beautiful silver reflections, crisp high detail. Transparent background. No floor, no UI, no collage, no diagrams, no other objects, no text except branding on actual truck. Wide landscape image vehicle fills width with small transparent margin. This asset will be animated on graphite website and must be pure side profile."
+    }
+  ],
+  "photographs": {
+    "public/images/special.jpg": "https://www.becema.ru/pimages/_1_30.jpg",
+    "public/images/road.jpg": "https://www.becema.ru/files/foto-main3.jpg?width=958",
+    "public/images/equipment.jpg": "https://www.becema.ru/getattachment/o-kompanii/tehnologii_i_proizvodstvo/bochki-cor.jpg.aspx",
+    "public/images/factory.jpg": "https://www.becema.ru/getattachment/o-kompanii/tehnologii_i_proizvodstvo/svarka-sm.jpg.aspx"
+  },
+  "note": "Hero vehicles are generated art-direction assets, not exact photographs or engineering drawings of the production model. Drawing contours are computed in-browser from the same images.",
+  "branding": {
+    "file": "public/images/becema-logo.png",
+    "source": "User supplied official emblem, 2026-12-01"
+  },
+  "branding_edits": {
+    "files": [
+      "public/images/angle-v2.png",
+      "public/images/profile-v2.png"
+    ],
+    "tool": "built-in image_gen",
+    "prompt": "Precise branding correction. FIRST image is edit target, existing transparent photographic truck asset. SECOND image is exact official Бецема emblem reference: blue hexagon with white circular intertwined angular monogram. Replace ONLY the incorrect simple blue parallelogram emblem next to БЕЦЕМА on tanker and cab with this exact official blue hexagonal emblem. Preserve existing БЕЦЕМА lettering. Preserve identical vehicle geometry, composition, angle, orientation, dimensions, every mechanical detail, colors, metallic lighting and transparent background. No new scene, no floor, no added objects, no zoom or crop. Fit exact official logo onto bodywork in correct perspective. Preserve genuine transparency."
+  },
+  "curved_branding_edit": {
+    "file": "public/images/angle-v3.png",
+    "tool": "built-in image_gen",
+    "source": "public/images/angle-v2.png",
+    "prompt": "Correct ONLY the blue БЕЦЕМА wordmark and hexagonal logo on the tanker barrel. Physically wrap them onto the cylindrical surface with curvature and perspective foreshortening, retaining readable Cyrillic and official logo. Preserve the rest of the vehicle, lighting, crop and alpha transparency."
+  }
+}
