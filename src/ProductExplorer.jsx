@@ -1,6 +1,7 @@
 import React, {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {prepareDrawing} from './ExperienceProduct';
 import {urlFor} from './siteData';
+import {sitePath} from './sitePaths';
 
 const mediaCache=new Map(), pending=new Map();
 export function warmProduct(product){
@@ -8,7 +9,7 @@ export function warmProduct(product){
  if(pending.has(product.image))return pending.get(product.image);
  const loadImage=source=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src=source;});
  const promise=Promise.all([loadImage(product.image),product.drawing?fetch(product.drawing).then(response=>{if(!response.ok)throw new Error('Drawing unavailable');return response.json();}):null]).then(async([image,cachedDrawing])=>{
-   const drawing=cachedDrawing||prepareDrawing(image);
+   const drawing=cachedDrawing?{...cachedDrawing,edge:sitePath(cachedDrawing.edge)}:prepareDrawing(image);
    if(cachedDrawing)await loadImage(drawing.edge);
    const media={source:product.image,ratio:image.naturalWidth/image.naturalHeight,drawing};
    mediaCache.set(product.image,media);return media;

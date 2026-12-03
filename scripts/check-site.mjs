@@ -5,9 +5,12 @@ import assert from 'node:assert/strict';
 import React from 'react';
 import {renderToString} from 'react-dom/server';
 import {createServer as createHttpServer} from 'node:http';
+const publicBase=process.env.CHECK_BASE || '/';
+const prefix=publicBase.replace(/\/$/,'');
+const stripPrefix=url=>prefix&&url.startsWith(prefix+'/')?url.slice(prefix.length):url;
 const http=createHttpServer();
-const server=await createServer({configFile:false,server:{middlewareMode:true,hmr:{server:http}},appType:'custom'});
-globalThis.location={pathname:'/experience',search:'',hash:''};
+const server=await createServer({configFile:false,base:publicBase,server:{middlewareMode:true,hmr:{server:http}},appType:'custom'});
+globalThis.location={pathname:prefix+'/experience',search:'',hash:''};
 globalThis.matchMedia=()=>({matches:true});
 globalThis.sessionStorage={getItem:()=> '1'};
 globalThis.localStorage={getItem:()=> 'accepted'};
@@ -34,20 +37,21 @@ try {
   assert(html.includes('<h1'),route+' lacks heading');
   assert(!html.includes('Здесь пока нет дороги'),route+' is 404');
   assert(!/href="https?:\/\/(www\.)?becema\.ru/.test(html),route+' has outbound factory link');
+  if(prefix)for(const [,url] of html.matchAll(/(?<![\w-])(?:src|href)="(\/[^"]*)"/g))assert(url.startsWith(prefix+'/'),route+' escapes Pages prefix: '+url);
   for(const [,url] of html.matchAll(/(?:src|href)="(\/[^"#?]+)(?:[?#][^"]*)?"/g)){
    if(/\.(png|jpe?g|webp|gif|svg|pdf|docx?|zip)$/i.test(url)){
-    assert(fs.existsSync(path.join(process.cwd(),'public',url)),route+' missing asset '+url);assets++;
-   } else if(url.startsWith('/experience')) {assert(routes.has(url),route+' broken route '+url);links++;}
+    assert(fs.existsSync(path.join(process.cwd(),'public',stripPrefix(url))),route+' missing asset '+url);assets++;
+   } else if(url.startsWith(data.base)) {assert(routes.has(url),route+' broken route '+url);links++;}
   }
  }
  for(const p of data.models){assert(p.specs?.length||p.paragraphs?.length||p.needsSpecification,p.title+' has unmarked missing source data');}
  const tank=data.heroProducts.tanker.page;
  assert(tank.specs.some(([k,v])=>k.includes('тележку')&&v==='22 000'));
  assert(tank.specs.some(([k,v])=>k.includes('объем')&&v==='32'));
- globalThis.location={pathname:'/experience/does-not-exist',search:'',hash:''};
+ globalThis.location={pathname:prefix+'/experience/does-not-exist',search:'',hash:''};
  assert(renderToString(React.createElement(App)).includes('Здесь пока нет дороги'));
  const report={routes:routes.size,models:data.models.length,checkedInternalLinks:links,checkedLocalAssets:assets,checkedOptimizedImages:optimizedAssets,unknownRoute:'404',factoryRedirects:0,missingFactorySpecifications:data.models.filter(p=>p.needsSpecification).map(p=>p.title)};
- fs.writeFileSync('previews/site-routes.json',JSON.stringify([...routes],null,2));
- fs.writeFileSync('previews/site-checks.json',JSON.stringify(report,null,2));
+ if(!prefix)fs.writeFileSync('previews/site-routes.json',JSON.stringify([...routes],null,2));
+ fs.writeFileSync(prefix?'previews/site-checks-pages.json':'previews/site-checks.json',JSON.stringify(report,null,2));
  console.log(JSON.stringify(report,null,2));
 } finally {await server.close();}

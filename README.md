@@ -67,6 +67,24 @@
 сборкой. Скрипты импорта в `scripts/` нужны только для обновления снимка
 заводских материалов; обычный запуск и сборка не обращаются к becema.ru.
 
+## Публикация на GitHub Pages без собственного workflow
+
+`npm run build:pages` собирает готовый сайт в `docs` с базовым адресом
+`/becema-maket-2/`. В папке есть `index.html`, входы для внутренних страниц,
+ресурсы и `.nojekyll`. Папка `docs` хранится в Git. Копировать туда обычный
+`dist` нельзя: его адреса рассчитаны на корень домена Render.
+
+После отправки коммита: Settings → Pages → Source: **Deploy from a branch**,
+Branch: **main**, Folder: **/docs**, затем Save. Собственный workflow не нужен.
+Главная: `https://beerforator.github.io/becema-maket-2/experience/`.
+
+Для следующих обновлений выполните `npm run build:pages`, включите `docs`
+в коммит и отправьте его в `main`. Для обновления Render отдельно выполните
+`npm run build` и включите `dist`. Локальный просмотр сборки Pages:
+`npm run preview:pages`, адрес `http://127.0.0.1:4188/becema-maket-2/experience/`.
+Проверка маршрутов с префиксом:
+`CHECK_BASE=/becema-maket-2/ node scripts/check-site.mjs`.
+
 ## Изображения и плотность интерфейса
 
 Главная и внутренние страницы используют общую сетку до 1320 px. Основные

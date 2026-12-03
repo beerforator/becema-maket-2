@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 4186",
     "build": "vite build && node scripts/build-static-routes.mjs",
-    "preview": "vite preview --host 127.0.0.1 --port 4186"
+    "build:pages": "vite build --mode pages && node scripts/build-static-routes.mjs docs",
+    "preview": "vite preview --host 127.0.0.1 --port 4186",
+    "preview:pages": "vite preview --mode pages --host 127.0.0.1 --port 4188"
   },
   "dependencies": {
     "react": "19.2.8",

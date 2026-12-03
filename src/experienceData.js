@@ -1,3 +1,4 @@
+import {sitePath} from './sitePaths';
 const factory = 'https://www.becema.ru';
 export const products = {
   auto: {
@@ -38,3 +39,5 @@ export const sections = {
     all:factory+'/dorozhno-stroitelnaya-tekhnika',
   },
 };
+
+for(const product of Object.values(products))product.image=sitePath(product.image);

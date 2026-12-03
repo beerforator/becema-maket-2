@@ -1,3 +1,4 @@
+import {sitePath,appPath} from './sitePaths';
 import React, { useEffect, useRef, useState } from "react";
 import TankerCategory from "./TankerCategory";
 import { createRoot } from "react-dom/client";
@@ -10,13 +11,13 @@ const views = {
   angle: {
     label: "Ракурс ¾",
     name: "Из чертежа в объём",
-    image: "/images/angle-v3.png",
-    drawingImage: "/images/angle-v2.png",
+    image: sitePath("/images/angle-v3.png"),
+    drawingImage: sitePath("/images/angle-v2.png"),
   },
   profile: {
     label: "В профиль",
     name: "Из чертежа в каталог",
-    image: "/images/profile-v2.png",
+    image: sitePath("/images/profile-v2.png"),
   },
 };
 const clamp = (n) => Math.min(1, Math.max(0, n));
@@ -26,8 +27,8 @@ const smooth = (n) => {
 };
 function Logo({ href = "/" }) {
   return (
-    <a className="logo" href={href} aria-label="Бецема — на главную">
-      <img className="brand-mark" src="/images/becema-logo.svg" alt="" />
+    <a className="logo" href={sitePath(href)} aria-label="Бецема — на главную">
+      <img className="brand-mark" src={sitePath('/images/becema-logo.svg')} alt="" />
       <strong>БЕЦЕМА</strong>
       <small>
         МАШИНОСТРОИТЕЛЬНЫЙ
@@ -449,11 +450,11 @@ function App() {
               <button
                 className="category"
                 key={c.title}
-                onClick={() => c.title === "Автоспецтехника" ? location.assign("/polupritsepy-cisterny") : openModal(c.title)}
+                onClick={() => c.title === "Автоспецтехника" ? location.assign(sitePath("/polupritsepy-cisterny")) : openModal(c.title)}
               >
                 <div className="category-image">
                   <img
-                    src={"/images/" + c.image}
+                    src={sitePath("/images/" + c.image)}
                     alt={c.title}
                     loading="lazy"
                   />
@@ -470,7 +471,7 @@ function App() {
         <section className="production section" id="production">
           <div className="production-image">
             <img
-              src="/images/factory.jpg"
+              src={sitePath('/images/factory.jpg')}
               alt="Производство техники на заводе Бецема"
               loading="lazy"
             />
@@ -616,5 +617,5 @@ const Experience = React.lazy(() => import("./Experience"));
 const ExperienceArchive = React.lazy(() => import("./ExperienceArchive"));
 const CatalogApp = React.lazy(() => import("./CatalogApp"));
 const TrailerPreview = React.lazy(() => import("./TrailerPreview"));
-const path=location.pathname.replace(/\/$/, "") || "/";
+const path=appPath(location.pathname).replace(/\/$/, "") || "/";
 createRoot(document.getElementById("root")).render(<React.Suspense fallback={<div style={{minHeight:'100vh',background:'#0c1118'}}/>}>{path==='/archive/first' ? <App/> : path==='/archive/experience' ? <ExperienceArchive Logo={Logo}/> : path==='/archive/polupritsepy-cisterny' ? <TankerCategory Logo={Logo}/> : path==='/preview/bcm-110-1' ? <TrailerPreview/> : <CatalogApp/>}</React.Suspense>);

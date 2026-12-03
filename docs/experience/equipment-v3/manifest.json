@@ -1,0 +1,10 @@
+{
+  "method": "Built-in image_gen",
+  "purpose": "Transparent cutouts for homepage and category reveal",
+  "prompt": "Use case: background-extraction. Edit target: the attached exact existing Becema equipment photo. Remove ONLY the dark studio background and floor, including their reflections, to produce a genuine transparent alpha PNG cutout. Preserve the entire product EXACTLY: camera, silhouette, perspective, all wheels/rollers, geometry, metal, rubber, colors, clean edges and exact Cyrillic БЕЦЕМА branding. Same wide landscape canvas and object placement, do not crop, reframe or redesign. No colored edge contamination, halos, stray pixels, fake checkerboard or dark rectangle. Opaque clean product with true transparent surrounding area. This is an extraction, not a new design.",
+  "assets": {
+    "loader-bcm-73-becema": "exec-2e6088f0-d7c8-400e-aa8d-c35ecd0fdc2f.png",
+    "conveyor-smc-611b-becema": "exec-cf376dbd-7c70-46fa-aebb-f58c454ae1be.png",
+    "proppant-bcm-125-1-becema": "exec-dc25339a-def3-46c8-b35c-931187a94365.png"
+  }
+}

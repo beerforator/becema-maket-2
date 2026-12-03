@@ -1,7 +1,8 @@
 import snapshot from './siteContent.json';
 import {deliveryImage,drawingAsset} from './imageAssets';
+import {sitePath} from './sitePaths';
 
-export const base = '/experience';
+export const base = sitePath('/experience');
 export const href = (part = '') => base + (part ? '/' + part.replace(/^\//, '') : '');
 export const normal = value => decodeURIComponent(value || '').replace(/[?#].*$/, '').replace(/\/$/, '').replace(/^\/(ru-RU|en-GB)/i, '').toLowerCase() || '/';
 const alphabet = {а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'kh',ц:'ts',ч:'ch',ш:'sh',щ:'shch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'};
